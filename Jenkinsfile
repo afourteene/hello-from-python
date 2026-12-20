@@ -57,3 +57,4 @@ pipeline {
         }
     }
 }
+queue('python-hello-world-pipeline')
