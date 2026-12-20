@@ -15,22 +15,30 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                echo '2. Installing testing tools...'
-                sh 'python3 -m pip install pytest'
+                echo '2. Creating a virtual environment and installing test tools...'
+                sh '''
+                    python3 -m venv venv
+                    venv/bin/python -m pip install --upgrade pip
+                    venv/bin/python -m pip install pytest
+                '''
             }
         }
 
         stage('Run Unit Tests') {
             steps {
                 echo '3. Running unit tests...'
-                sh 'python3 -m pytest'
+                sh '''
+                    venv/bin/python -m pytest
+                '''
             }
         }
 
         stage('Execute Application') {
             steps {
                 echo '4. Running Python application...'
-                sh 'python3 hello.py'
+                sh '''
+                    venv/bin/python hello.py
+                '''
             }
         }
     }
